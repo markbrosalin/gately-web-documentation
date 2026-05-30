@@ -158,9 +158,7 @@ export const parseMarkdown = (source: string): ParsedMarkdown => {
       const text = headingMatch[2].trim();
       const id = getUniqueHeadingId(text);
       headings.push({ id, level, text });
-      html.push(
-        `<h${level} id="${id}"><a href="#${id}" aria-label="Ссылка на раздел">${renderInline(text)}</a></h${level}>`,
-      );
+      html.push(`<h${level} id="${id}">${renderInline(text)}</h${level}>`);
       index += 1;
       continue;
     }

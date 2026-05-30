@@ -1,6 +1,9 @@
 import { parseMarkdown, splitFrontmatter, type DocHeading } from './markdown';
 
+export type DocLocale = 'ru' | 'en';
+
 export interface DocPage {
+  locale: DocLocale;
   slug: string;
   title: string;
   description: string;
@@ -18,6 +21,11 @@ export interface DocSection {
   pages: DocPage[];
 }
 
+const LOCALES = ['ru', 'en'] as const;
+
+const isDocLocale = (value: string): value is DocLocale =>
+  LOCALES.includes(value as DocLocale);
+
 const modules = import.meta.glob('../content/pages/**/*.md', {
   eager: true,
   import: 'default',
@@ -28,13 +36,18 @@ const pages = Object.entries(modules)
   .map(([path, rawContent]) => {
     const { attributes, body } = splitFrontmatter(rawContent);
     const { html, headings } = parseMarkdown(body);
-    const slug = path.split('/').pop()?.replace(/\.md$/, '') ?? path;
+    const pathParts = path.split('/');
+    const pagesIndex = pathParts.indexOf('pages');
+    const localeCandidate = pagesIndex >= 0 ? pathParts[pagesIndex + 1] : '';
+    const locale: DocLocale = isDocLocale(localeCandidate) ? localeCandidate : 'ru';
+    const slug = pathParts.at(-1)?.replace(/\.md$/, '') ?? path;
 
     return {
+      locale,
       slug,
       title: attributes.title ?? slug,
       description: attributes.description ?? '',
-      section: attributes.section ?? 'Общее',
+      section: attributes.section ?? (locale === 'ru' ? 'Общее' : 'General'),
       sectionOrder: Number(attributes.sectionOrder ?? 999),
       order: Number(attributes.order ?? 999),
       html,
@@ -46,13 +59,15 @@ const pages = Object.entries(modules)
     (left, right) =>
       left.sectionOrder - right.sectionOrder ||
       left.order - right.order ||
-      left.title.localeCompare(right.title, 'ru'),
+      left.title.localeCompare(right.title, left.locale),
   );
 
 export const docPages = pages;
 
-export const docSections: DocSection[] = Array.from(
-  pages.reduce((map, page) => {
+export const getDocPages = (locale: DocLocale) => pages.filter((page) => page.locale === locale);
+
+export const getDocSections = (locale: DocLocale): DocSection[] => Array.from(
+  getDocPages(locale).reduce((map, page) => {
     const existing = map.get(page.section);
     if (existing) {
       existing.pages.push(page);
@@ -69,4 +84,6 @@ export const docSections: DocSection[] = Array.from(
   }, new Map<string, DocSection>()),
 )
   .map(([, section]) => section)
-  .sort((left, right) => left.order - right.order || left.title.localeCompare(right.title, 'ru'));
+  .sort((left, right) => left.order - right.order || left.title.localeCompare(right.title, locale));
+
+export const docSections = getDocSections('ru');

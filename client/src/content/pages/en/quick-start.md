@@ -6,21 +6,21 @@ sectionOrder: 1
 order: 2
 ---
 
-This quick start shows the basic Gately workflow: create elements, place them on the workspace, connect them into a circuit, and check the result through simulation.
+Use this page to try the basic Gately workflow: add elements, connect them, switch an input, and read the result.
 
 ## Workspace
 
-After opening Gately, the user enters a workspace for building logic circuits. The canvas contains elements and the connections between them.
+Open Gately and you start on a workspace for building logic circuits. The canvas contains elements and the wires between them.
 
-You can place a circuit there, move elements, select groups of components, change wire structure, and observe simulation results.
+You can place elements, move them around, select several objects, edit wire routes, and watch simulation results directly on the canvas.
 
 ![Gately workspace](/images/interface-overview.png)
 
 ## Adding elements
 
-Elements are created from the element library. It contains the components used to build circuits: signal sources, logic gates, and output/display elements.
+Add elements from the element library. It contains signal generators, logic gates, and output/display elements.
 
-Choose an element from the library and place it on the workspace. After that, it can be moved, selected, and connected to other components.
+Choose an element and place it on the workspace. After that, you can move it, select it, and connect it to other elements.
 
 ![Element library panel](/images/elements-library.png)
 
@@ -30,42 +30,32 @@ A simple circuit usually needs three components:
 - a logic element;
 - an output element.
 
-For example, you can build a circuit from `TOGGLE`, `NOT`, and `LAMP`. The toggle provides the input value, `NOT` inverts it, and the lamp displays the result.
+For example, build a small circuit from `TOGGLE`, `NOT`, and `LAMP`. The toggle gives the input value, `NOT` inverts it, and the lamp shows the result.
 
 ![Adding elements to the workspace](/images/add-elements-example.png)
 
-## Connecting elements
+## Connecting and editing wires
 
-A circuit starts working when elements are connected. Connections are created between component ports: the output of one element is connected to the input of another.
+Connect elements by dragging from an output port to an input port. The new wire carries the signal between those elements.
 
-Simple chain example:
+After a wire is created, you can select it and edit its route. Move elements and adjust wire paths to keep the circuit readable without changing how it works.
 
-`TOGGLE -> NOT -> LAMP`
-
-In this circuit, the signal moves from the toggle to the logic element and then to the lamp. When the input value changes, the whole chain updates.
-
-![Simple TOGGLE NOT LAMP circuit](/images/toggle-not-lamp-example.png)
-
-## Editing wires
-
-Wires can be edited after they are created. This helps keep the workspace readable as the circuit grows.
-
-Users can change wire routes, move elements, and organize the layout so the structure remains easy to follow.
-
-![Editing wires](/images/edit-wires-example.png)
+![Connecting and editing wires](/images/connecting_and_editing.gif)
 
 ## Simulation
 
-By default, simulation in Gately works in real time. When an input signal changes, the circuit state updates automatically and the result appears on wires, ports, and output elements.
+In `instant` mode, Gately updates the circuit automatically. When an input changes, the new state appears on wires, ports, and output elements.
 
-The interface also includes simulation controls. Users can pause execution, resume it, or move through the circuit step by step. Step mode helps inspect signal propagation more carefully.
+You can also pause simulation, resume it, or move through the circuit with `Next tick`.
 
 ![Simulation controls](/images/simulation-controls.png)
 
 ## Tabs
 
-Tabs let users create multiple independent workspaces. Each tab can contain a separate circuit.
+Tabs let you create multiple independent workspaces. Each tab can contain a separate circuit.
 
-This is useful for separating examples: one tab can contain a simple circuit, another a full adder, and another a multiplexer, decoder, or more complex structure.
+Use tabs to separate examples: one tab can contain a simple gate, another a full adder, and another a multiplexer or decoder.
+
+Tabs are only part of the current app session. Gately does not save projects yet.
 
 ![Workspace tabs](/images/workspace-tabs.png)

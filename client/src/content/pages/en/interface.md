@@ -1,61 +1,65 @@
 ---
 title: Application Interface
-description: The main areas of the Gately editor: workspace, tabs, element library, simulation controls, and context menu.
+description: The main parts of the Gately editor.
 section: Editor
 sectionOrder: 2
 order: 1
 ---
 
-The Gately interface is built around a visual editor for logic circuits. Users build a circuit on the workspace, add elements from the library, connect them, and control simulation through the toolbar.
+Gately is built around a visual circuit editor. You add elements from the toolbar, connect their ports on the canvas, and control simulation from the same screen.
 
-The main editor areas are the workspace, circuit tabs, element library, wires, simulation controls, and context menu.
+The main parts are the workspace, tabs, element library, wires, simulation controls, and the Arduino panel.
 
 ![Gately interface overview](/images/interface-overview.png)
 
 ## Workspace
 
-The workspace is the main editor area where a circuit is created. It contains logic elements, signal sources, output elements, and the connections between them.
+The workspace is the canvas where you build a circuit. It contains signal generators, logic gates, output elements, and wires.
 
-Users can move components, select individual elements or groups, change the layout, and assemble a logic structure from connected parts.
+You can move components, select individual elements or groups, and arrange the layout while the circuit is being built.
 
 ## Tabs
 
-Tabs allow multiple circuits inside one project session. Each tab contains an independent workspace, so circuits do not mix with each other.
+Tabs create separate workspaces inside the current app session. Each tab has its own circuit, so examples do not mix with each other.
 
-This is useful for separating examples and logic blocks. One tab can contain a simple circuit, another a full adder, and another a trigger or a circuit for a 7-segment display.
+One tab can contain a simple circuit, another a full adder, and another an RS trigger/latch or a 7-segment display circuit.
 
 ![Editor tabs](/images/workspace-tabs.png)
 
 ## Element library
 
-The element library is used to add components to the workspace. It contains the basic pieces from which logic circuits are built.
+The element library adds components to the workspace.
 
-The library can be divided into signal sources, logic gates, and output/display elements. After an element is added to the workspace, it becomes part of the current circuit and can be connected to other components.
+The library has three groups: signal generators, logic gates, and output/display elements. After you add an element, you can move it and connect it to other components.
 
 ![Element library](/images/elements-library.png)
 
 ## Elements on the workspace
 
-Every element on the workspace has a visual representation and a set of ports. Ports are used to connect elements and transfer signals inside the circuit.
+Every element has ports. Ports are the points where wires start or end.
 
-An element can be moved, selected, connected to other elements, and used as part of a larger logic structure.
+Output ports send signals. Input ports receive them.
 
 ## Connections
 
-Connections show relationships between circuit elements. A wire connects the output port of one component to the input port of another component.
+Connections are wires between ports. A wire usually connects one output port to one input port.
 
-Connections make the circuit structure readable: users can see where a signal comes from, which elements it passes through, and which component receives the result.
+Follow the wires to see where a signal starts, which gates it passes through, and where the result is displayed.
 
-![Connections between elements](/images/editor-connections.png)
+![Connecting and editing wires](/images/connecting_and_editing.gif)
 
 ## Simulation controls
 
-Simulation controls are located in the editor interface and control circuit execution. They allow the user to run, pause, and step through the simulation.
+Simulation controls are in the toolbar. You can pause, resume, switch between `instant` and `0.5 sec`, and run one `Next tick` while paused.
 
-Simulation modes are described in more detail in a separate guide section.
+The simulation modes are covered in the Simulation Control page.
+
+## Arduino panel
+
+The toolbar also includes an Arduino panel. It connects Gately to a local agent when you want to try physical input/output with Arduino UNO.
+
+The Arduino bridge is experimental and has its own setup guide.
 
 ## Context menu
 
-The context menu provides quick actions for objects on the workspace. It is used while editing a circuit and helps manage selected elements without opening separate windows.
-
-Context actions make editing more direct: the user works with objects directly on the canvas.
+Right-click selected objects on the workspace to open the context menu. In the current version, it is mainly used to remove selected elements or wires.

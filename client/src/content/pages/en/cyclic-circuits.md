@@ -1,30 +1,30 @@
 ---
 title: Cyclic Circuits
-description: How Gately works with circuits where a signal returns to an earlier input.
+description: How to inspect circuits with feedback.
 section: Simulation
 sectionOrder: 3
 order: 2
 ---
 
-A cyclic circuit is a circuit where a signal can return to one of the previous elements. Such connections are used in memory circuits, triggers, and other logic structures with feedback.
+A cyclic circuit has feedback: a signal can return to an earlier input instead of moving only forward.
 
-In Gately, cyclic connections are supported and do not freeze the editor. Simulation continues to run, and the circuit state can be inspected through signal colors and output elements.
+In Gately, you can build feedback-style circuits and inspect them through signal colors, lamps, and step-by-step simulation. The editor stays responsive while the circuit is recalculated in the background.
 
 ![Cyclic circuit example - RS trigger](/images/cyclic-circuit-overview.png)
 
 ## Feedback
 
-Feedback appears when the output of an element or group of elements is connected back to the input of the same logic chain.
+Feedback appears when an output is connected back into the same logic chain.
 
-In a simple linear circuit, the signal moves in one direction: from a generator to a logic element and then to an output. In a cyclic circuit, the result can affect future input values.
+In a linear circuit, the signal moves from a source to gates and then to an output. In a cyclic circuit, the current output can affect the next input state.
 
-This principle is used to build circuits that can store state.
+That feedback is the base idea behind trigger/latch-style circuits.
 
 ## Simple example
 
-One simple cyclic example is a `NOR` element whose output returns to one of its inputs.
+One small example is a `NOR` gate whose output returns to one of its inputs.
 
-In this circuit, the result depends not only on the external input, but also on the previous state of the circuit. This makes cyclic connections useful for demonstrating memory-like behavior. The screenshots below show the NOR output oscillating between `1` and `0`.
+Here the output depends on the external input and on the previous output value. The screenshots below show an oscillating NOR feedback loop.
 
 ![NOR with feedback. Output = 0, inputs = 00. On the next tick, output will become 1](/images/nor-feedback-loop_1.png)
 
@@ -32,9 +32,9 @@ In this circuit, the result depends not only on the external input, but also on 
 
 ## Circuit state
 
-In cyclic circuits, the result may not change immediately. A signal passes through elements, updates their state, and can return to the start of the chain.
+In cyclic circuits, the result may change over several ticks. A signal passes through gates, updates outputs, and can return to the start of the chain.
 
-Step-by-step simulation is useful for analyzing such circuits. It shows how the state changes from one tick to the next.
+Use `Next tick` to inspect that process one step at a time.
 
 ```text
 Tick 1: input changed
@@ -42,21 +42,19 @@ Tick 2: element computed output
 Tick 3: output returned to input
 ```
 
-If the value can be determined, the circuit continues updating normally. If there is not enough data or the result is ambiguous, elements can show the `ERROR` state.
+If the value can be resolved, the circuit keeps updating. If the result is ambiguous or missing input data, the output can become `X / error`.
 
 ## Cycles and stability
 
-A feedback loop is not an error by itself. It becomes a problem only when the circuit cannot determine a concrete output value.
+A feedback loop is not an error by itself. Some cycles settle into a stable state, some oscillate, and some produce `X / error`.
 
-Gately separates editor work from circuit computation, so a cycle does not break the interface. Users can pause simulation, edit connections, move to the next tick, or inspect the state by signal colors.
+You can pause the circuit, edit connections, run the next tick, and inspect the current state without the editor freezing.
 
 ## Where cyclic circuits are used
 
-Cyclic connections appear in more complex digital devices:
+Cyclic connections appear in circuits such as:
 
-- **RS triggers** use feedback to store state.
-- **D triggers** capture a value according to a control signal.
-- **Counters** are built from several connected memory elements.
-- **Synchronization circuits** use the previous step to compute the next state.
-
-These circuits show that digital logic can not only compute a result, but also store information.
+- **RS triggers / latches**;
+- **D triggers / flip-flops**;
+- **counters**;
+- **synchronization circuits**.

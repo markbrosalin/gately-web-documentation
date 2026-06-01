@@ -6,62 +6,54 @@ sectionOrder: 3
 order: 1
 ---
 
-Simulation in Gately shows how signals move through a logic circuit. When the user changes an input value, the circuit recalculates element states and displays the result on wires, ports, and output components.
+Simulation in Gately updates the circuit after you change an input, add a connection, or edit the circuit. You can watch the result on wires, ports, lamps, and display elements.
 
-By default, simulation works in real time: input changes immediately affect connected elements.
+The calculation runs in the background, so the editor stays responsive while the circuit updates.
 
 ![Simulation controls](/images/simulation-controls.png)
 
-## Real-time mode
+## Instant mode
 
-In real-time mode, the circuit updates automatically. If the value of `TOGGLE` changes or a signal source is connected to an element, the result is propagated through the chain.
+In `instant` mode, the circuit updates automatically. Change a `TOGGLE`, connect a wire, or add a source, and the new signal state appears right away.
 
-This mode is useful for quickly checking simple circuits: the user changes inputs and immediately sees how outputs respond.
+Use it for quick checks on small and medium circuits.
 
 ```text
 TOGGLE -> AND -> LAMP
 ```
 
-If the input signal changes, the lamp state updates without manually running each step.
+If the input changes, the lamp updates without manual steps.
 
 ## Pause
 
-Pause temporarily stops simulation. In this mode, users can change the circuit, add elements, rebuild connections, or prepare input values without recalculating the result immediately.
+`Pause` stops automatic updates. You can change the circuit, add elements, rebuild wires, or prepare input values before running the next update.
 
-After pausing, the circuit stays in its current state until simulation is resumed or the next step is executed.
+The circuit keeps its current visible state until you press `Resume` or `Next tick`.
 
 ![Paused simulation](/images/simulation-paused.png)
 
 ## Resume
 
-After pausing, simulation can be resumed. Gately starts updating the circuit again and transfers signals between elements.
-
-This mode is used when a user needs to stop the circuit briefly, make changes, and then return to normal execution.
+`Resume` turns automatic updates back on. Use it when you are done editing and want the circuit to continue normally.
 
 ## Step-by-step execution
 
-Step mode runs simulation one tick at a time. Instead of continuous updates, the user manually moves to the next step.
+`Next tick` runs one simulation step while the circuit is paused.
 
-This is useful for analyzing complex circuits where the order of signal propagation matters, not just the final result.
+Use it when you want to see how a signal moves through the circuit one step at a time.
 
 ![Step-by-step simulation](/images/next-tick-simulation.png)
 
 ## Delay between steps
 
-For clearer demonstrations, users can enable a delay mode. For example, with a `0.5 sec` delay, changes happen with a small interval instead of instantly.
+The `0.5 sec` mode adds a short delay between updates.
 
-This mode helps observe how a signal gradually moves through a chain of elements.
+It is useful for demos and for circuits where instant updates are too fast to read.
+
+![Step-by-step simulation](/images/simulation.gif)
 
 ```text
 Step 1: input receives a signal
 Step 2: logic element computes the result
 Step 3: output element displays the new state
 ```
-
-## When to use each mode
-
-- **Instant** is best for quick checks and interactive editing.
-- **Pause** helps change the circuit without immediate recalculation.
-- **Resume** returns the circuit to normal execution.
-- **Next tick** is used for step-by-step analysis.
-- **0.5 sec** makes signal propagation easier to observe.
